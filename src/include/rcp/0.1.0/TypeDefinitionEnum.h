@@ -30,10 +30,10 @@ namespace v010 {
 
 
 class TypeDefinitionEnum
-    : public TypeDefinitionDefault<std::string, v010::DATATYPE_ENUM, v010::OptionsDefault>
+    : public TypeDefinitionDefault<std::string, v010::DATATYPE_ENUM>
 {
 public:
-    TypeDefinitionEnum(IParameter* param) : TypeDefinitionDefault<std::string, v010::DATATYPE_ENUM, v010::OptionsDefault>(param) {}
+    TypeDefinitionEnum(IParameter* param) : TypeDefinitionDefault<std::string, v010::DATATYPE_ENUM>(param) {}
 
     virtual std::string parseValue(std::istream& is) override
     {

@@ -33,11 +33,11 @@ namespace v10 {
 template<typename ElementType,
          typename = std::enable_if_t<is_valid_parameter_number_element_v<ElementType>> >
 class TypeDefinitionRange
-    : public rcp::TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE, OptionsDefault>
+    : public TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE>
 {
 public:
     TypeDefinitionRange(rcp::IParameter* param)
-        : rcp::TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE, OptionsDefault>(param)
+        : TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE>(param)
         , element_type(new TypeDefinitionNumber<ElementType>(param))
     {}
 
@@ -55,7 +55,7 @@ public:
 public:
     virtual bool isDirty() const override
     {
-        return rcp::TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE, OptionsDefault>::isDirty()
+        return rcp::TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE>::isDirty()
                || element_type->isDirty();
     }
 
@@ -113,7 +113,7 @@ public:
 
     virtual void setAllUnchanged() override
     {
-        rcp::TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE, OptionsDefault>::setAllUnchanged();
+        rcp::TypeDefinitionDefault<Range<ElementType>, DATATYPE_RANGE>::setAllUnchanged();
         element_type->setAllUnchanged();
     }
 

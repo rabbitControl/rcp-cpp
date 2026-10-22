@@ -51,13 +51,12 @@ T type_zero(T)
 
 template<typename T,
          uint8_t type,
-         uint8_t defaultprefix,
          typename = typename std::enable_if_t<is_valid_parameter_number_element_v<T>> >
 class TypeDefinitionNumber
-    : public TypeDefinitionDefault<T, type, defaultprefix>
+    : public TypeDefinitionDefault<T, type>
 {
 public:
-    TypeDefinitionNumber(IParameter* param) : TypeDefinitionDefault<T, type, defaultprefix>(param) {}
+    TypeDefinitionNumber(IParameter* param) : TypeDefinitionDefault<T, type>(param) {}
 
 
 
@@ -160,7 +159,7 @@ public:
 
     virtual void update(const TypeDefinitionNumber& other)
     {
-        TypeDefinitionDefault<T, type, defaultprefix>::update(other);
+        TypeDefinitionDefault<T, type>::update(other);
 
         minimum = other.minimum;
         maximum = other.maximum;
@@ -169,7 +168,7 @@ public:
 
     virtual void setAllUnchanged() override
     {
-        TypeDefinitionDefault<T, type, defaultprefix>::setAllUnchanged();
+        TypeDefinitionDefault<T, type>::setAllUnchanged();
         minimum.setUnchanged();
         maximum.setUnchanged();
         unit.setUnchanged();

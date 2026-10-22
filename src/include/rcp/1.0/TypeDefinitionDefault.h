@@ -22,18 +22,18 @@
 
 #include "types.h"
 
+
 namespace rcp {
 namespace v10 {
-
 
 template<typename T,
          uint8_t type>
 class TypeDefinitionDefault
-    : public rcp::TypeDefinitionDefault<T, type, OptionsDefault>
+    : public rcp::TypeDefinitionDefault<T, type>
 {
 public:
     TypeDefinitionDefault(rcp::IParameter* param)
-        : rcp::TypeDefinitionDefault<T, type, OptionsDefault>(param)
+        : rcp::TypeDefinitionDefault<T, type>(param)
     {}
 
 public:
@@ -63,6 +63,18 @@ public:
             this->writeValue(out, type_zero(T{}));
             this->m_defaultValue.setUnchanged();
         }
+    }
+
+protected:
+    virtual bool handleOption(uint8_t optionId, std::istream& is) override
+    {
+        if (optionId == OptionsDefault)
+        {
+            this->m_defaultValue = this->parseValue(is);
+            return true;
+        }
+
+        return false;
     }
 
 };

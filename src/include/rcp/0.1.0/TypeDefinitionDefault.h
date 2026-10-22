@@ -28,11 +28,11 @@ namespace v010 {
 template<typename T,
          uint8_t type>
 class TypeDefinitionDefault
-    : public rcp::TypeDefinitionDefault<T, type, v010::OptionsDefault>
+    : public rcp::TypeDefinitionDefault<T, type>
 {
 public:
     TypeDefinitionDefault(IParameter* param)
-        : rcp::TypeDefinitionDefault<T, type, v010::OptionsDefault>(param)
+        : rcp::TypeDefinitionDefault<T, type>(param)
     {}
 
 public:
@@ -58,7 +58,7 @@ public:
         }
         else if (this->m_defaultValue.changed())
         {
-            out.write(static_cast<char>(v010::OptionsDefault));
+            out.write(static_cast<char>(OptionsDefault));
             this->writeValue(out, type_zero(T{}));
             this->m_defaultValue.setUnchanged();
         }
@@ -66,6 +66,18 @@ public:
 
         // terminator
         out.write(static_cast<char>(TERMINATOR));
+    }
+
+protected:
+    virtual bool handleOption(uint8_t optionId, std::istream& is) override
+    {
+        if (optionId == OptionsDefault)
+        {
+            this->m_defaultValue = this->parseValue(is);
+            return true;
+        }
+
+        return false;
     }
 
 };

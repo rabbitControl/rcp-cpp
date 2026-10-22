@@ -32,11 +32,11 @@ namespace v10 {
 
 
 class TypeDefinitionEnum
-    : public rcp::TypeDefinitionDefault<std::vector<uint32_t>, DATATYPE_ENUM, OptionsDefault>
+    : public rcp::TypeDefinitionDefault<std::vector<uint32_t>, DATATYPE_ENUM>
 {
 public:
     TypeDefinitionEnum(rcp::IParameter* param)
-        : rcp::TypeDefinitionDefault<std::vector<uint32_t>, DATATYPE_ENUM, OptionsDefault>(param)
+        : rcp::TypeDefinitionDefault<std::vector<uint32_t>, DATATYPE_ENUM>(param)
     {}
 
     virtual std::vector<uint32_t> parseValue(std::istream& is) override

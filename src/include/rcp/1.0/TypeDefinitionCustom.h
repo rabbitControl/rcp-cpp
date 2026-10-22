@@ -28,11 +28,11 @@ namespace v10 {
 
 
 class TypeDefinitionCustom
-    : public rcp::TypeDefinitionDefault<std::vector<char>, DATATYPE_CUSTOMTYPE, OptionsDefault>
+    : public TypeDefinitionDefault<std::vector<char>, DATATYPE_CUSTOMTYPE>
 {
 public:
     TypeDefinitionCustom(rcp::IParameter* param)
-        : rcp::TypeDefinitionDefault<std::vector<char>, DATATYPE_CUSTOMTYPE, OptionsDefault>(param)
+        : TypeDefinitionDefault<std::vector<char>, DATATYPE_CUSTOMTYPE>(param)
     {}
 
     uint32_t getSize() const
@@ -144,6 +144,11 @@ public:
     {
         switch (optionId)
         {
+        case CUSTOMTYPE_OPTIONS_DEFAULT: {
+
+            this->m_defaultValue = this->parseValue(is);
+            return true;
+        }
         case CUSTOMTYPE_OPTIONS_TYPEID:
         {
             typeId = RcpInt::parse(is).value();

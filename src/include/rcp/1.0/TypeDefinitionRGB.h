@@ -42,6 +42,7 @@ public:
         return readFromStream(is, uint32_t{});
     }
 
+    // TODO:
     virtual void writeValue(Writer& out, const Color& value) override
     {
         out.write(value.getValue());

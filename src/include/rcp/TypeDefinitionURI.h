@@ -23,20 +23,19 @@
 namespace rcp {
 
 
-template<uint8_t type,
-         uint8_t defaultprefix>
+template<uint8_t type>
 class TypeDefinitionURI
-    : public TypeDefinitionDefault<std::string, type, defaultprefix>
+    : public TypeDefinitionDefault<std::string, type>
 {
 public:
     TypeDefinitionURI(IParameter* param)
-        : TypeDefinitionDefault<std::string, type, defaultprefix>(param)
+        : TypeDefinitionDefault<std::string, type>(param)
     {}
 
 
     virtual void setAllUnchanged() override
     {
-        rcp::TypeDefinitionDefault<std::string, type, defaultprefix>::setAllUnchanged();
+        rcp::TypeDefinitionDefault<std::string, type>::setAllUnchanged();
         m_filter.setUnchanged();
         m_schemaChanged = false;
     }

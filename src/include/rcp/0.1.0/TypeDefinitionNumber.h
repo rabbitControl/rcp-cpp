@@ -32,11 +32,11 @@ namespace v010 {
 
 template<typename T>
 class TypeDefinitionNumber
-    : public rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>
+    : public rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>
 {
 public:
     TypeDefinitionNumber(IParameter* param)
-        : rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>(param)
+        : rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>(param)
     {}
 
     //------------
@@ -118,7 +118,7 @@ public:
 
     virtual void update(const TypeDefinitionNumber& other)
     {
-        rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>::update(other);
+        rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>::update(other);
 
         multipleof = other.multipleof;
         scale = other.scale;
@@ -149,7 +149,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_DEFAULT));
 
-                writeValue(out, this->m_defaultValue.value());
+                this->writeValue(out, this->m_defaultValue.value());
 
                 if (!all)
                 {
@@ -172,7 +172,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_MINIMUM));
 
-                writeValue(out, this->minimum.value());
+                this->writeValue(out, this->minimum.value());
 
                 if (!all) {
                     this->minimum.setUnchanged();
@@ -194,7 +194,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_MAXIMUM));
 
-                writeValue(out, this->maximum.value());
+                this->writeValue(out, this->maximum.value());
 
                 if (!all)
                 {
@@ -217,7 +217,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_MULTIPLEOF));
 
-                writeValue(out, multipleof.value());
+                this->writeValue(out, multipleof.value());
 
                 if (!all)
                 {
@@ -286,6 +286,11 @@ public:
     {
         switch (optionId) {
 
+        case NUMBER_OPTIONS_DEFAULT: {
+
+            this->m_defaultValue = this->parseValue(is);
+            return true;
+        }
         case NUMBER_OPTIONS_MINIMUM: {
 
             T min = rcp::readFromStream(is, min);
@@ -328,13 +333,13 @@ public:
         }
         }
 
-        return rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>::handleOption(optionId, is);
+        return rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>::handleOption(optionId, is);
     }
 
 
     virtual void setAllUnchanged() override
     {
-        rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>::setAllUnchanged();
+        rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>::setAllUnchanged();
         multipleof.setUnchanged();
         scale.setUnchanged();
     }

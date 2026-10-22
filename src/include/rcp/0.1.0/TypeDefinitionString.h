@@ -28,11 +28,11 @@ namespace rcp {
 namespace v010 {
 
 class TypeDefinitionString
-    : public rcp::TypeDefinitionString<v010::DATATYPE_STRING, v010::OptionsDefault>
+    : public rcp::TypeDefinitionString<v010::DATATYPE_STRING>
 {
 public:
     TypeDefinitionString(IParameter* param)
-        : rcp::TypeDefinitionString<v010::DATATYPE_STRING, v010::OptionsDefault>(param)
+        : rcp::TypeDefinitionString<v010::DATATYPE_STRING>(param)
     {}
 
 public:
@@ -103,6 +103,11 @@ public:
     {
         switch (optionId)
         {
+        case STRING_OPTIONS_DEFAULT: {
+
+            this->m_defaultValue = this->parseValue(is);
+            return true;
+        }
         case STRING_OPTIONS_REGULAR_EXPRESSION: {
 
             std::string d = ParameterParser::readLongString(is);

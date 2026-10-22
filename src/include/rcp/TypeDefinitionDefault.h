@@ -27,8 +27,7 @@ namespace rcp
 {
 
 template<typename T,
-         uint8_t type,
-         uint8_t defaultprefix>
+         uint8_t type>
 class TypeDefinitionDefault
     : public TypeDefinition<type>
 {
@@ -84,25 +83,20 @@ public:
 
 public:
     // TODO: protect this?
+    // NOTE: implemented in version subclasses
+    // values might be differently organized (e.g.: strings, data)
     virtual T parseValue(std::istream& is) = 0;
     virtual void writeValue(Writer& out, const T& value) = 0;
 
 
-    TypeDefinitionDefault(IParameter* param) : TypeDefinition<type>(param) {}
-    TypeDefinitionDefault(IParameter* param, T defaultValue) : TypeDefinition<type>(param), m_defaultValue(defaultValue){}
+    TypeDefinitionDefault(IParameter* param)
+        : TypeDefinition<type>(param)
+    {}
 
-
-protected:
-    virtual bool handleOption(uint8_t optionId, std::istream& is) override
-    {
-        if (optionId == defaultprefix)
-        {
-            m_defaultValue = parseValue(is);
-            return true;
-        }
-
-        return false;
-    }
+    TypeDefinitionDefault(IParameter* param, T defaultValue)
+        : TypeDefinition<type>(param)
+        , m_defaultValue(defaultValue)
+    {}
 
 
 protected:

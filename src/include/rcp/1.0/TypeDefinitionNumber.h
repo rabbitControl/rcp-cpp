@@ -31,11 +31,12 @@ namespace v10 {
 
 
 template<typename T>
-class TypeDefinitionNumber : public rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>
+class TypeDefinitionNumber
+    : public rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>
 {
 public:
     TypeDefinitionNumber(rcp::IParameter* param)
-        : rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>(param)
+        : rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>(param)
     {}
 
     //------------
@@ -116,7 +117,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_DEFAULT | (all_or ? 0x00 : Terminator)));
 
-                writeValue(out, this->m_defaultValue.value());
+                this->writeValue(out, this->m_defaultValue.value());
 
                 if (!all)
                 {
@@ -140,7 +141,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_MINIMUM | (all_or ? 0x00 : Terminator)));
 
-                writeValue(out, this->minimum.value());
+                this->writeValue(out, this->minimum.value());
 
                 if (!all)
                 {
@@ -164,7 +165,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_MAXIMUM | (all_or ? 0x00 : Terminator)));
 
-                writeValue(out, this->maximum.value());
+                this->writeValue(out, this->maximum.value());
 
                 if (!all)
                 {
@@ -210,7 +211,7 @@ public:
             {
                 out.write(static_cast<char>(NUMBER_OPTIONS_STEPSIZE | Terminator));
 
-                writeValue(out, stepsize.value());
+                this->writeValue(out, stepsize.value());
 
                 if (!all)
                 {
@@ -221,7 +222,7 @@ public:
         else if (this->stepsize.changed())
         {
             out.write(static_cast<char>(NUMBER_OPTIONS_STEPSIZE | Terminator));
-            writeValue(out, type_zero(T{}));
+            this->writeValue(out, type_zero(T{}));
             this->stepsize.setUnchanged();
         }
 
@@ -231,6 +232,11 @@ public:
     {
         switch (optionId) {
 
+        case NUMBER_OPTIONS_DEFAULT: {
+
+            this->m_defaultValue = this->parseValue(is);
+            return true;
+        }
         case NUMBER_OPTIONS_MINIMUM: {
 
             T min = rcp::readFromStream(is, min);
@@ -265,7 +271,7 @@ public:
         }
         }
 
-        return rcp::TypeDefinitionNumber<T, convertDatatype<T>::value, OptionsDefault>::handleOption(optionId, is);
+        return rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>::handleOption(optionId, is);
     }
 
 

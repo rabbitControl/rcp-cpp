@@ -26,14 +26,13 @@
 namespace rcp
 {
 
-template<uint8_t type,
-         uint8_t defaultprefix>
+template<uint8_t type>
 class TypeDefinitionString
-    : public TypeDefinitionDefault<std::string, type, defaultprefix>
+    : public TypeDefinitionDefault<std::string, type>
 {
 public:
     TypeDefinitionString(IParameter* param)
-        : TypeDefinitionDefault<std::string, type, defaultprefix>(param)
+        : TypeDefinitionDefault<std::string, type>(param)
     {}
 
     std::string getRegex() const {
@@ -60,7 +59,7 @@ public:
 
     virtual void update(const TypeDefinitionString& other)
     {
-        TypeDefinitionDefault<std::string, type, defaultprefix>::update(other);
+        TypeDefinitionDefault<std::string, type>::update(other);
 
         m_regex = other.m_regex;
     }

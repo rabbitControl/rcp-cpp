@@ -31,11 +31,11 @@ namespace v10 {
 
 
 class TypeDefinitionURI
-    : public rcp::TypeDefinitionURI<DATATYPE_URI, OptionsDefault>
+    : public rcp::TypeDefinitionURI<DATATYPE_URI>
 {
 public:
     TypeDefinitionURI(rcp::IParameter* param)
-        : rcp::TypeDefinitionURI<DATATYPE_URI, OptionsDefault>(param)
+        : rcp::TypeDefinitionURI<DATATYPE_URI>(param)
     {}
 
     virtual std::string parseValue(std::istream& is) override

@@ -164,6 +164,7 @@ public:
 
         minimum = other.minimum;
         maximum = other.maximum;
+        unit = other.unit;
     }
 
     virtual void setAllUnchanged() override

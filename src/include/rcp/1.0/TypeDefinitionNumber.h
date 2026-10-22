@@ -88,6 +88,13 @@ public:
         out.write(value);
     }
 
+    virtual void update(const TypeDefinitionNumber& other)
+    {
+        rcp::TypeDefinitionNumber<T, convertDatatype<T>::value>::update(other);
+
+        stepsize = other.stepsize;
+    }
+
     virtual void write(Writer& out, bool all) override
     {
         auto write_default = (all && this->m_defaultValue.hasValue()) || this->m_defaultValue.changed();

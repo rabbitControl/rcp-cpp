@@ -51,7 +51,7 @@ public:
 };
 
 
-using TypeDefinitionRGB = TypeDefinitionColor<DATATYPE_RGB>;
+// using TypeDefinitionRGB = TypeDefinitionColor<DATATYPE_RGB>;
 using TypeDefinitionRGBA = TypeDefinitionColor<DATATYPE_RGBA>;
 
 

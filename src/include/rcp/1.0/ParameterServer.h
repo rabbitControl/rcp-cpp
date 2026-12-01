@@ -65,7 +65,7 @@ public:
 
     StringParameterPtr createStringParameter(const std::string& label, const IGroupParameterPtr& group = nullptr);
     EnumParameterPtr createEnumParameter(const std::string& label, const IGroupParameterPtr& group = nullptr);
-    RGBParameterPtr createRGBParameter(const std::string& label, const IGroupParameterPtr& group = nullptr);
+    // RGBParameterPtr createRGBParameter(const std::string& label, const IGroupParameterPtr& group = nullptr);
     RGBAParameterPtr createRGBAParameter(const std::string& label, const IGroupParameterPtr& group = nullptr);
     RGBFloatParameterPtr createRGBFloatParameter(const std::string& label, const IGroupParameterPtr& group = nullptr);
     RGBAFloatParameterPtr createRGBAFloatParameter(const std::string& label, const IGroupParameterPtr& group = nullptr);

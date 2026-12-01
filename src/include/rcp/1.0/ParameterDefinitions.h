@@ -47,7 +47,7 @@ namespace v10 {
 VALUEPARAMDEF(Boolean, bool);
 VALUEPARAMDEF(String, std::string);
 VALUEPARAMDEF(URI, std::string)
-VALUEPARAMDEF(RGB, Color)
+// VALUEPARAMDEF(RGB, Color)
 VALUEPARAMDEF(RGBA, Color)
 VALUEPARAMDEF(RGBFloat, ColorFloatRGB)
 VALUEPARAMDEF(RGBAFloat, ColorFloatRGBA)

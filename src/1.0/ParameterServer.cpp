@@ -274,19 +274,19 @@ EnumParameterPtr ParameterServer::createEnumParameter(const std::string &label, 
     throw std::runtime_error("no valid id...");
 }
 
-RGBParameterPtr ParameterServer::createRGBParameter(const std::string &label, const IGroupParameterPtr &group)
-{
-    uint32_t id = _getNextId();
-    if (id != 0)
-    {
-        auto p = RGBParameter::create(id);
-        m_manager->_addParameterDirect(label, p, group);
+// RGBParameterPtr ParameterServer::createRGBParameter(const std::string &label, const IGroupParameterPtr &group)
+// {
+//     uint32_t id = _getNextId();
+//     if (id != 0)
+//     {
+//         auto p = RGBParameter::create(id);
+//         m_manager->_addParameterDirect(label, p, group);
 
-        return p;
-    }
+//         return p;
+//     }
 
-    throw std::runtime_error("no valid id...");
-}
+//     throw std::runtime_error("no valid id...");
+// }
 
 RGBAParameterPtr ParameterServer::createRGBAParameter(const std::string &label, const IGroupParameterPtr &group)
 {

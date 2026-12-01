@@ -52,7 +52,8 @@ IParameterPtr ParameterFactory::createParameter(int16_t parameter_id, datatype_t
         return EnumParameter::create(parameter_id);
 
     case DATATYPE_RGB:
-        return RGBParameter::create(parameter_id);
+        // return RGBParameter::create(parameter_id);
+        break;
 
     case DATATYPE_RGBA:
         return RGBAParameter::create(parameter_id);
@@ -165,7 +166,8 @@ IParameterPtr ParameterFactory::createParameterReadValue(int16_t parameter_id, d
         return readValue(EnumParameter::create(parameter_id), is);
 
     case DATATYPE_RGB:
-        return readValue(RGBParameter::create(parameter_id), is);
+        // return readValue(RGBParameter::create(parameter_id), is);
+        return nullptr;
 
     case DATATYPE_RGBA:
         return readValue(RGBAParameter::create(parameter_id), is);

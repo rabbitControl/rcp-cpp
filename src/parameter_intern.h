@@ -1126,6 +1126,7 @@ private:
         obj->parentChanged = false;
         obj->userdataChanged = false;
         obj->userid.setUnchanged();
+        obj->readonly.setUnchanged();
 
         getTypeDefinition().setAllUnchanged();
     }

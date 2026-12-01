@@ -31,7 +31,6 @@
 #include "1.0/ParameterParser.h"
 #include "1.0/ParameterWriter.h"
 
-#include "MemoryTools.h"
 #include "Option.h"
 #include "Writer.h"
 
@@ -146,6 +145,7 @@ public:
 
     virtual bool anyOptionChanged() = 0;
     virtual void setAllUnchanged() = 0;
+    virtual void setParentUnchanged() = 0;
     virtual bool onlyValueChanged() = 0;
 
     virtual std::recursive_mutex& mutex() const = 0;

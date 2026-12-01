@@ -856,6 +856,10 @@ public:
 
     virtual void setAllUnchanged() override
     {
+#ifndef RCP_PARAMETER_NO_LOCKING
+        std::lock_guard<std::recursive_mutex> locker(m_mutex);
+#endif
+
         labelChanged = false;
         descriptionChanged = false;
         tags.setUnchanged();
@@ -868,6 +872,16 @@ public:
         m_typedefinition->setAllUnchanged();
 
         m_changed.clear();
+    }
+
+    virtual void setParentUnchanged() override
+    {
+#ifndef RCP_PARAMETER_NO_LOCKING
+        std::lock_guard<std::recursive_mutex> locker(m_mutex);
+#endif
+
+        parentChanged = false;
+        m_changed.erase(v010::PARAMETER_OPTIONS_PARENTID);
     }
 
     virtual bool onlyValueChanged() override

@@ -235,9 +235,6 @@ public:
         }
 
 
-        // avoid parameter getting dirty when setting parent
-//        parameter->setManager(nullptr);
-
         // parsed parameters are proxy parameter until they are in params-map
         // proxy parameter are not set as children...
         // so: add parameter as child to its parent
@@ -259,26 +256,38 @@ public:
         if (parameter->isGroup())
         {
             // resolve missing parents
-            // NOTE: this is only relevant for clients
-            auto group_parameter = std::dynamic_pointer_cast<IGroupParameter>(parameter);
+            // NOTE: this is only relevant for clients            
 
             auto missing_it = missingParents.find(parameter->getId());
             if (missing_it != missingParents.end())
             {
+                auto group_parameter = std::dynamic_pointer_cast<IGroupParameter>(parameter);
+
                 for (auto& child : missing_it->second)
-                {
-                    // avoid child getting dirty when setting parent
-                    group_parameter->addChildInternal(child);
-                    paramsWaitingForParent.erase(std::find(paramsWaitingForParent.begin(), paramsWaitingForParent.end(), child->getId()));
-                    // child->setParentUnchanged();
+                {                    
+                    if (group_parameter)
+                    {
+                        // NOTE: this does not child dirty
+                        // but internal parentChanged flag gets set
+                        group_parameter->addChildInternal(child);
+
+                        // avoid child getting dirty when setting parent
+                        // clear internal parent changed flag
+                        child->setParentUnchanged();
+                    }
+
+
+                    // remove child from waiting list
+                    auto waiting_it = std::find(paramsWaitingForParent.begin(), paramsWaitingForParent.end(), child->getId());
+                    if (waiting_it != paramsWaitingForParent.end())
+                    {
+                        paramsWaitingForParent.erase(waiting_it);
+                    }
                 }
 
                 missingParents.erase(missing_it);
             }
         }
-
-        // set manager again
-//        parameter->setManager(shared_from_this());
     }
 
     // TODO: protect?

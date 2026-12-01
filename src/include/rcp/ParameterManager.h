@@ -302,6 +302,12 @@ public:
                              const IParameterPtr& parameter,
                              const IGroupParameterPtr& group)
     {
+        if (!parameter)
+        {
+            return;
+        }
+
+        // NOTE: this is called from a server
 
 #ifndef RCP_MANAGER_NO_LOCKING
         // protect lists to be used from multiple threads
@@ -312,13 +318,10 @@ public:
         // parameter->setManager(this);
         parameter->setLabel(label);
 
-        // called on server - parameters are dirty by default
-        // (so we send it out...)
-        // TODO: is this needed? - INITIALIZE would force writing a parameter anyways...
+        // called on server - added parameters are dirty by default
         parameter->setDirty();
 
         // add to group
-        // mark as dirty?
         if (group != nullptr)
         {
             group->addChild(parameter);
@@ -365,7 +368,7 @@ public:
 #endif
 
 
-        // TODO: remove manager
+        // remove manager
         for (auto& p : params)
         {
             p.second->setManager(nullptr);

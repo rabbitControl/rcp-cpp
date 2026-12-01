@@ -34,7 +34,7 @@ public:
             writer.write(static_cast<char>(command));
             writer.write(static_cast<char>(PACKET_OPTIONS_DATA));
 
-            writer.write(int16_t(parameter->getId()));
+            writer.write(static_cast<int16_t>(parameter->getId()));
 
             writer.write(Terminator);
         }

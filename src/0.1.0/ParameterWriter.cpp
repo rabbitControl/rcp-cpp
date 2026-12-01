@@ -117,7 +117,7 @@ void ParameterWriter::write(IParameterPtr parameter, Writer &out, bool all)
 
     // write parameter
 
-    out.write(int16_t(parameter->getId()));
+    out.write(static_cast<int16_t>(parameter->getId()));
 
     parameter->writeTypeDefinition(out, all);
 
@@ -215,7 +215,7 @@ void ParameterWriter::write(IParameterPtr parameter, Writer &out, bool all)
         if (all || parameter->parentChanged)
         {
             out.write(static_cast<char>(PARAMETER_OPTIONS_PARENTID));
-            out.write(p->getId());
+            out.write(static_cast<int16_t>(p->getId()));
 
             if (!all)
             {
@@ -312,7 +312,7 @@ void ParameterWriter::write(IParameterPtr parameter, Writer &out, bool all)
 void ParameterWriter::writeUpdateValue(IParameterPtr parameter, Writer &out)
 {
     //
-    out.write(int16_t(parameter->getId()));
+    out.write(static_cast<int16_t>(parameter->getId()));
 
     // write mandatory datatype
     parameter->writeTypeMandatory(out);

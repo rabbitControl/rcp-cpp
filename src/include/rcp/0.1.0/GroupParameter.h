@@ -53,7 +53,7 @@ public:
     // IGroupParameter
     IdType getId() const override
     {
-        return Parameter<TypeDefinitionGroup>::getId();
+        return rcp::Parameter<TypeDefinitionGroup>::getId();
     }
 
 public:

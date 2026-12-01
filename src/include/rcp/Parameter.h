@@ -468,9 +468,15 @@ public:
         std::lock_guard<std::recursive_mutex> locker(m_mutex);
 #endif
 
+        std::string old_value = getTags();
+
         if (clearOption(tags, v010::PARAMETER_OPTIONS_TAGS))
         {
-            // TODO: call listener?
+            // call listener
+            for (auto listener : m_parameterListener)
+            {
+                listener->onTagsChanged(*this, old_value);
+            }
         }
 
     }
@@ -516,9 +522,15 @@ public:
         std::lock_guard<std::recursive_mutex> locker(m_mutex);
 #endif
 
+        int32_t old_value = getOrder();
+
         if (clearOption(order, v010::PARAMETER_OPTIONS_ORDER))
         {
-            // TODO: call listener?
+            // call listener
+            for (auto listener : m_parameterListener)
+            {
+                listener->onOrderChanged(*this, old_value);
+            }
         }
     }
 

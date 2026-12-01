@@ -1,6 +1,7 @@
 #include "rcp/0.1.0/ParameterWriter.h"
 
 #include "rcp/IParameter.h"
+#include "rcp/IGroupParameter.h"
 
 #include "rcp/0.1.0/types.h"
 
@@ -214,9 +215,7 @@ void ParameterWriter::write(IParameterPtr parameter, Writer &out, bool all)
         if (all || parameter->parentChanged)
         {
             out.write(static_cast<char>(PARAMETER_OPTIONS_PARENTID));
-
-            // cast to IParameter* due to incomplete type
-            out.write(((IParameter*)p.get())->getId());
+            out.write(p->getId());
 
             if (!all)
             {

@@ -56,12 +56,15 @@ public:
         auto options = m_typedefinition->getAnyOptions();
         auto it = std::find(options.begin(), options.end(), value);
 
-        const size_t index = std::distance(options.begin(), it);
-
-        // TODO: check index against uint32_t?
-        if (index < options.size())
+        if (it != options.end())
         {
-            ValueParameter<std::vector<uint32_t>, TypeDefinitionEnum>::setValue(std::vector<uint32_t>{uint32_t(index)});
+            const size_t index = std::distance(options.begin(), it);
+
+            if (index <= RcpInt::MAX_VALUE &&
+                index < options.size())
+            {
+                ValueParameter<std::vector<uint32_t>, TypeDefinitionEnum>::setValue(std::vector<uint32_t>{static_cast<uint32_t>(index)});
+            }
         }
     }
 

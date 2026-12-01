@@ -851,6 +851,7 @@ public:
         parentChanged = false;
         userdataChanged = false;
         m_userid.setUnchanged();
+        readonly.setUnchanged();
 
         m_typedefinition->setAllUnchanged();
 

@@ -93,7 +93,7 @@ protected:
                 // NOTE: parameters might not have a parent by now,
                 // if waitForParent == true
 
-                // at the client new parameters are all unchanged when added
+                // for a client new parameters are all unchanged when added
                 param->setAllUnchanged();
 
                 // call parameter added callbacks

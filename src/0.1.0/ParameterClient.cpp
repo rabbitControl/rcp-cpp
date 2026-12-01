@@ -109,6 +109,7 @@ void ParameterClient::_remove(const IdDataPtr &id_data)
 
 void ParameterClient::_init(const IdDataPtr &idData)
 {
+    // NOTE: marks the end of init parameters from server
     for (auto listener : m_listener)
     {
         listener->initializeDone();
@@ -130,7 +131,7 @@ void ParameterClient::_version(const InfoDataPtr &info)
         m_serverApplicationId = info->getApplicationId();
         m_serverVersion = info->getVersion();
 
-        std::cout << "from server: " << m_serverVersion << " - " << m_serverApplicationId << "\n";
+        // std::cout << "from server: " << m_serverVersion << " - " << m_serverApplicationId << "\n";
 
         for (auto listener : m_listener)
         {

@@ -1142,11 +1142,11 @@ protected:
         if (other->hasUserdata())
         {
             auto old_value = getUserdata();
+            auto new_value = other->getUserdata();
 
-            // TODO: compare?
-            if (true)
+            if (new_value != old_value)
             {
-                m_userdata = other->getUserdata();
+                m_userdata = new_value;
 
                 updated = true;
 

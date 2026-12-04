@@ -144,6 +144,7 @@ set(LIB_SOURCES
   StreamWriter.cpp
   StringStreamWriter.cpp
   Writeable.cpp
+  TypeHelper.cpp
 
   ParameterServer.cpp
   ParameterClient.cpp

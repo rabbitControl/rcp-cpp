@@ -51,6 +51,14 @@ struct is_valid_parameter_number_element<VectorT<T, void>> : is_scalar_element<T
 template<typename T>
 inline constexpr bool is_valid_parameter_number_element_v = is_valid_parameter_number_element<T>::value;
 
-}
+
+// datatype conversion
+uint8_t datatype010_as_datatype10(uint8_t datatype010);
+uint8_t datatype10_as_datatype010(uint8_t datatype10);
+
+} // namespace rcp
+
+
+
 
 #endif // TYPEHELPER_H

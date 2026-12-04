@@ -8,7 +8,7 @@ namespace rcp {
 namespace v10 {
 
 
-IParameterPtr ParameterFactory::createParameter(int16_t parameter_id, datatype_t type_id)
+IParameterPtr ParameterFactory::createParameter(rcp::IdType parameter_id, datatype_t type_id)
 {
     switch (type_id)
     {
@@ -115,7 +115,7 @@ IParameterPtr ParameterFactory::createParameter(int16_t parameter_id, datatype_t
     return {};
 }
 
-IParameterPtr ParameterFactory::createParameterReadValue(int16_t parameter_id, datatype_t type_id, std::istream &is)
+IParameterPtr ParameterFactory::createParameterReadValue(rcp::IdType parameter_id, datatype_t type_id, std::istream &is)
 {
     switch (type_id)
     {
@@ -233,7 +233,7 @@ IParameterPtr ParameterFactory::createParameterReadValue(int16_t parameter_id, d
 }
 
 
-IParameterPtr ParameterFactory::createRangeParameter(int16_t parameter_id, datatype_t type_id) {
+IParameterPtr ParameterFactory::createRangeParameter(rcp::IdType parameter_id, datatype_t type_id) {
 
     switch (type_id)
     {

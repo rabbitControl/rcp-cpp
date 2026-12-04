@@ -80,7 +80,7 @@ public:
     template<typename T>
     RangeParameterPtr<T> createRangeParameter(const std::string &label, const IGroupParameterPtr &group)
     {
-        int16_t id = _getNextId();
+        uint32_t id = _getNextId();
         if (id != 0)
         {
             auto p = RangeParameter<T>::create(id);
@@ -118,11 +118,10 @@ private:
     {
         for (uint32_t i=1; i<RcpInt::MAX_VALUE; i++)
         {
-            if (ids.find(static_cast<int16_t>(i)) == ids.end())
+            if (ids.find(i) == ids.end())
             {
-                uint32_t i_s = static_cast<uint32_t>(i);
-                ids.insert(i_s);
-                return i_s;
+                ids.insert(i);
+                return i;
             }
         }
 

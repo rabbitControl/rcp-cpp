@@ -40,19 +40,19 @@ public:
     //     param->typeDefinition().parseOptions(is);
     // }
 
-    static IParameterPtr createParameter(int16_t parameter_id, datatype_t type_id);
-    static IParameterPtr createParameterReadValue(int16_t parameter_id, datatype_t type_id, std::istream& is);
+    static IParameterPtr createParameter(rcp::IdType parameter_id, datatype_t type_id);
+    static IParameterPtr createParameterReadValue(rcp::IdType parameter_id, datatype_t type_id, std::istream& is);
 
 
     // template<typename T,
     //          typename = std::enable_if<std::is_arithmetic<T>::value && !std::is_same<T, bool>::value > >
-    // static ParameterPtr createRangeParameter(int16_t id, T /*type*/)
+    // static ParameterPtr createRangeParameter(rcp::IdType id, T /*type*/)
     // {
     //     return std::make_shared<RangeParameter<T> >(id);
     // }
 
-    static IParameterPtr createRangeParameter(int16_t parameter_id, datatype_t type_id);
-    // static ParameterPtr createRangeParameterReadValue(int16_t parameter_id, datatype_t type_id, std::istream& is);
+    static IParameterPtr createRangeParameter(rcp::IdType parameter_id, datatype_t type_id);
+    // static ParameterPtr createRangeParameterReadValue(rcp::IdType parameter_id, datatype_t type_id, std::istream& is);
 };
 
 }

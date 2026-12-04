@@ -48,7 +48,7 @@ public:
     {
         class make_shared_enabler : public ValueParameter<T, TD>
         {
-            public: make_shared_enabler(int16_t id)
+            public: make_shared_enabler(uint32_t id)
                     : ValueParameter<T, TD>(id)
                     , rcp::Parameter<TD>(id)
                     , rcp::IParameter(id)
